@@ -1,81 +1,119 @@
-# PayNex
+# PayNex 
+### AI-Powered Smart Shopping Platform
 
-> **Intelligent Shopping. Seamless Payments.**
-> *"Find Better. Buy Smarter."*
+PayNex is an AI-powered e-commerce platform designed to make online shopping smarter, easier, and more personalized. It combines traditional e-commerce functionality with AI-powered shopping assistance, intelligent product comparisons, shopping planning, and integrated payments.
 
-PayNex is a full-stack, AI-powered intelligent shopping and payment platform. It pairs conversational natural-language product discovery with side-by-side specification evaluation, PostgreSQL session persistence, and server-side PayPal Sandbox checkout.
+The goal is to help users not just purchase products, but make better purchasing decisions.
 
----
+## ✨ Key Features
 
-## Architecture Overview
+### 1. AI Shopping Assistant
+An intelligent shopping assistant powered by Google Gemini that helps users throughout their shopping journey.
 
-```
-PayNex/
-├── frontend/             # React 19 + Vite 8 + Tailwind CSS v4 SPA
-│   ├── src/
-│   │   ├── components/   # Modular UI & product components
-│   │   ├── context/      # AuthContext, CartContext, CompareContext
-│   │   ├── pages/        # 11 responsive pages
-│   │   └── services/     # Centralized API service layer (Axios)
-│   └── .env              # VITE_API_BASE_URL=http://localhost:8000/api/v1
-│
-├── backend/              # Python FastAPI REST API
-│   ├── app/
-│   │   ├── main.py       # FastAPI application & CORS
-│   │   ├── models/       # SQLAlchemy ORM models (PostgreSQL)
-│   │   ├── schemas/      # Pydantic validation schemas
-│   │   ├── routers/      # Auth, Products, Cart, Orders, Payments, AI, Dashboard
-│   │   └── utils/        # JWT/Bcrypt auth, PayPal SDK, Gemini AI
-│   ├── alembic/          # Database migrations
-│   ├── test_api.py       # Automated integration test suite
-│   └── requirements.txt  # Python dependencies
-└── README.md
-```
+- Ask natural-language questions about products and shopping requirements.
+- Get AI-generated product suggestions based on user preferences.
+- Receive assistance in finding suitable products.
+- Get answers to product-related queries without manually searching through multiple listings.
 
----
+### 2. Smart Product Discovery
+A centralized product catalog that makes finding and exploring products easier.
 
-## Tech Stack
+- Browse products across multiple categories.
+- Explore product details, images, pricing, and descriptions.
+- Discover products based on different shopping needs.
+- Navigate through an organized product catalog.
 
-| Layer | Technology |
+### 3. Product Comparison
+Helps users evaluate multiple products before making a purchase.
+
+- Compare different products side by side.
+- Review important product specifications and details.
+- Understand differences between available options.
+- Make more informed purchasing decisions instead of relying only on product prices.
+
+### 4. Smart Shopping Planner
+A dedicated planning feature that helps users organize their shopping requirements.
+
+- Plan purchases according to specific needs.
+- Organize shopping decisions in one place.
+- Evaluate suitable products for planned purchases.
+- Make shopping more structured rather than purchasing products impulsively.
+
+### 5. Shopping Cart
+A convenient way to manage selected products before completing a purchase.
+
+- Add products to the shopping cart.
+- Review selected products and their prices.
+- Manage cart items before checkout.
+- Keep selected products organized for the purchasing process.
+
+### 6. PayPal Payment Integration
+PayNex integrates PayPal Sandbox to provide a payment checkout experience.
+
+- Connect the shopping experience with PayPal checkout.
+- Test payment transactions using the Sandbox environment.
+- Experience the payment workflow without using real money.
+
+### 7. User Authentication
+Provides account-based access through JWT authentication.
+
+- User registration and login.
+- Secure authentication using JSON Web Tokens.
+- Access protected application functionality through authenticated sessions.
+
+## 🛠️ Technology Stack
+
+| Technology | Purpose |
 |---|---|
-| **Frontend** | React 19, Vite 8, Tailwind CSS v4, Lucide Icons, Framer Motion |
-| **Backend** | Python 3.14, FastAPI, Pydantic v2 |
-| **Database** | PostgreSQL 18 with SQLAlchemy 2.0 ORM |
-| **Database Migrations** | Alembic |
-| **Security** | JWT (python-jose), bcrypt password hashing, OAuth2 Bearer |
-| **AI Assistant** | Google Gemini API (`gemini-1.5-flash`) + Catalog Grounding |
-| **Payments** | PayPal Orders API v2 (Developer Sandbox) |
+| React.js | Frontend development |
+| Vite | Development and build tooling |
+| Tailwind CSS | User interface styling |
+| Python | Backend development |
+| FastAPI | REST API development |
+| PostgreSQL | Database management |
+| SQLAlchemy | Database ORM |
+| Google Gemini | AI shopping assistance |
+| PayPal Sandbox | Payment integration |
+| JWT | Authentication |
+
+## 📸 Screenshots
+
+![Uploading Screenshot 2026-11-15 192014.png…]()
+
+
+Showcase the main PayNex experience:
+
+- Home Page
+- Product Discovery
+- AI Shopping Assistant
+- Product Comparison
+- Smart Shopping Planner
+- Shopping Cart and Checkout
+
+## 💡 Why PayNex?
+
+Most traditional shopping platforms focus primarily on displaying products and processing orders. PayNex aims to make the shopping journey more intelligent by bringing product discovery, AI assistance, comparisons, planning, and payments together.
+
+Instead of switching between different tools to research products and make purchasing decisions, users can access these capabilities within one platform.
+
+## 🔮 Future Scope
+
+- More personalized AI-powered recommendations.
+- Enhanced product discovery and filtering.
+- Improved shopping insights and analytics.
+- More advanced product comparison capabilities.
+- Additional payment integrations.
+
+## 📌 Project Information
+
+**Project:** PayNex  
+**Category:** AI-Powered E-Commerce  
+**Developed For:** PayPal Hackathon  
+**AI Integration:** Google Gemini  
+**Payment Integration:** PayPal Sandbox
 
 ---
 
-## Quickstart
-
-### 1. Backend Setup
-```bash
-cd backend
-pip install -r requirements.txt
-# Copy .env.example to .env and configure DATABASE_URL
-alembic upgrade head
-python -m uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload
-```
-- API Health Check: [http://localhost:8000/health](http://localhost:8000/health)
-- Interactive Swagger UI: [http://localhost:8000/docs](http://localhost:8000/docs)
-
-### 2. Frontend Setup
-```bash
-cd frontend
-npm install
-npm run dev
-```
-- Web Application: [http://localhost:5173/](http://localhost:5173/)
-
----
-
-## Automated Verification
-
-Run the comprehensive integration test suite to verify all backend endpoints:
-```bash
-cd backend
-python test_api.py
-```
-*(All tests pass: Health check, Categories, Product Catalog, Search & Filter, User Registration, Login, Protected Routes, Cart CRUD, Wishlist, Order placement, AI Chat, Dashboard Stats, Profile).*
+<p align="center">
+  <b>PayNex — Shop Smarter. Decide Better.</b>
+</p>
