@@ -78,7 +78,15 @@ Provides account-based access through JWT authentication.
 
 ## 📸 Screenshots
 
-![Uploading Screenshot 2026-11-15 192014.png…]()
+<img width="1881" height="1007" alt="Screenshot 2026-11-15 192014" src="https://github.com/user-attachments/assets/7918dd00-966a-4116-9e41-92d2e1bb1d99" />
+
+<img width="1892" height="986" alt="Screenshot 2026-11-15 193420" src="https://github.com/user-attachments/assets/19209811-4782-4429-a914-deb564b773a4" />
+
+<img width="1893" height="1007" alt="Screenshot 2026-11-15 193741" src="https://github.com/user-attachments/assets/7ef530d0-5e30-4753-a88d-d5b05422a017" />
+
+<img width="1893" height="1015" alt="Screenshot 2026-11-15 193711" src="https://github.com/user-attachments/assets/658ba3aa-0b50-4560-ab24-3c22e01808bb" />
+
+<img width="1907" height="1016" alt="Screenshot 2026-11-15 193808" src="https://github.com/user-attachments/assets/f3252194-920e-4512-ac29-a3f1ccb099bd" />
 
 
 Showcase the main PayNex experience:
