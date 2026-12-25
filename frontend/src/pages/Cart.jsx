@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom'
 import { Minus, Plus, Trash2, ShoppingBag, Shield } from 'lucide-react'
 import { useCart } from '../context/CartContext'
+import { resolveImageUrl } from '../services/api'
 import EmptyState from '../components/ui/EmptyState'
 import Button from '../components/ui/Button'
 import PageHeader from '../components/ui/PageHeader'
@@ -52,7 +53,7 @@ export default function Cart() {
             <div key={p.id} className="bg-white rounded-xl border border-slate-200 shadow-sm p-4 flex gap-4 items-center">
               <div className="w-20 h-20 rounded-lg bg-slate-50 border border-slate-100 shrink-0 p-1 flex items-center justify-center">
                 <img
-                  src={p.image} alt={p.name} onError={imgFallback}
+                  src={resolveImageUrl(p.image)} alt={p.name} onError={imgFallback}
                   className="w-full h-full object-contain"
                 />
               </div>

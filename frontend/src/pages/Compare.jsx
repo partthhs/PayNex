@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom'
 import { X, Plus, Trash2 } from 'lucide-react'
 import { useCompare } from '../context/CompareContext'
 import { useCart } from '../context/CartContext'
+import { resolveImageUrl } from '../services/api'
 import EmptyState from '../components/ui/EmptyState'
 import Button from '../components/ui/Button'
 import Badge from '../components/ui/Badge'
@@ -64,7 +65,7 @@ export default function Compare() {
                 <div>
                   <div className="w-full h-32 rounded-lg bg-slate-50 mb-3 flex items-center justify-center p-2 border border-slate-100">
                     <img
-                      src={p.image} alt={p.name} onError={imgFallback}
+                      src={resolveImageUrl(p.image)} alt={p.name} onError={imgFallback}
                       className="w-full h-full object-contain"
                     />
                   </div>

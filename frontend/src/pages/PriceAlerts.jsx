@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react'
 import { Link } from 'react-router-dom'
 import { Bell, TrendingDown, CheckCircle, Clock, Trash2, Edit3, ExternalLink } from 'lucide-react'
 import { priceAlertService } from '../services/priceAlertService'
+import { resolveImageUrl } from '../services/api'
 import { useAuth } from '../context/AuthContext'
 import PageHeader from '../components/ui/PageHeader'
 import Button from '../components/ui/Button'
@@ -56,7 +57,7 @@ export default function PriceAlerts() {
       name: alert.name,
       brand: alert.brand,
       price: alert.current_price,
-      image: alert.image_url,
+      image: resolveImageUrl(alert.image_url),
     })
     setIsEditModalOpen(true)
   }
@@ -173,7 +174,7 @@ export default function PriceAlerts() {
                   <div className="flex items-start justify-between gap-3 mb-3">
                     <div className="flex items-center gap-3">
                       <img
-                        src={alert.image_url}
+                        src={resolveImageUrl(alert.image_url)}
                         alt={alert.name}
                         className="w-16 h-16 object-cover rounded-lg border border-slate-100 shrink-0 bg-slate-50"
                       />

@@ -9,6 +9,7 @@ import { SUGGESTED_PROMPTS } from '../data/sampleData'
 import { useCompare } from '../context/CompareContext'
 import { useCart } from '../context/CartContext'
 import { aiService } from '../services/aiService'
+import { resolveImageUrl } from '../services/api'
 import Button from '../components/ui/Button'
 import PriceDisplay from '../components/ui/PriceDisplay'
 import PriceTrackModal from '../components/ui/PriceTrackModal'
@@ -274,7 +275,7 @@ export default function Assistant() {
         ...p,
         id: p.slug || String(p.id),
         numericId: p.id,
-        image: p.image_url || p.image,
+        image: resolveImageUrl(p.image_url || p.image),
         originalPrice: p.original_price ?? p.originalPrice,
         reviews: p.reviews_count ?? p.reviews ?? 1000,
         shortDescription: p.short_description || p.shortDescription,
@@ -417,7 +418,7 @@ export default function Assistant() {
                             {/* Image & Badge */}
                             <div className="relative mb-2.5">
                               <img
-                                src={p.image}
+                                src={resolveImageUrl(p.image)}
                                 alt={p.name}
                                 className="w-full h-32 rounded-lg object-cover bg-slate-50"
                               />

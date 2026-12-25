@@ -5,6 +5,7 @@ import {
   Bookmark, Eye, AlertCircle, GitCompare
 } from 'lucide-react'
 import { plannerService } from '../services/plannerService'
+import { resolveImageUrl } from '../services/api'
 import { useAuth } from '../context/AuthContext'
 import { useCart } from '../context/CartContext'
 import PageHeader from '../components/ui/PageHeader'
@@ -534,7 +535,7 @@ export default function SmartPlanner() {
                   >
                     <div className="flex items-start gap-4">
                       <img
-                        src={item.image_url}
+                        src={resolveImageUrl(item.image_url)}
                         alt={item.name}
                         className="w-20 h-20 object-cover rounded-xl border border-slate-100 shrink-0 bg-slate-50"
                       />

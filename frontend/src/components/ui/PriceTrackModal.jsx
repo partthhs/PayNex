@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { X, Bell, TrendingDown, Check } from 'lucide-react'
 import { priceAlertService } from '../../services/priceAlertService'
+import { resolveImageUrl } from '../../services/api'
 import { useAuth } from '../../context/AuthContext'
 import { Link } from 'react-router-dom'
 import Button from './Button'
@@ -91,7 +92,7 @@ export default function PriceTrackModal({ product, isOpen, onClose, onAlertCreat
           {/* Product Mini Banner */}
           <div className="flex items-center gap-3 p-3 rounded-xl bg-slate-50 border border-slate-200/60 mb-5">
             <img
-              src={product.image || product.image_url}
+              src={resolveImageUrl(product.image || product.image_url)}
               alt={product.name}
               onError={(e) => { e.currentTarget.src = 'https://placehold.co/400x300/EFF6FF/1D4ED8?text=Product' }}
               className="w-14 h-14 object-cover rounded-lg border border-slate-200 shrink-0 bg-white"

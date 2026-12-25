@@ -11,8 +11,9 @@ import asyncio
 from contextlib import asynccontextmanager
 from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import FileResponse
+from fastapi.responses import FileResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
+from sqlalchemy import text
 import os
 
 from app.config import settings
@@ -38,13 +39,22 @@ async def lifespan(app: FastAPI):
         ShoppingPlan, ShoppingPlanItem, PriceAlert, Notification,
     )
 
-    Base.metadata.create_all(bind=engine)
-    logger.info("Database tables created/verified.")
+    try:
+        Base.metadata.create_all(bind=engine)
+        logger.info("Database tables created/verified.")
+    except Exception:
+        logger.exception("Database schema initialization failed during startup.")
+        raise
 
     # Seed product catalog
     db = SessionLocal()
     try:
         seed_database(db)
+        logger.info("Database seed verification complete.")
+    except Exception:
+        db.rollback()
+        logger.exception("Database seeding failed during startup.")
+        raise
     finally:
         db.close()
 
@@ -70,11 +80,23 @@ app = FastAPI(
     lifespan=lifespan,
 )
 
-# CORS — allow the React frontend (local & public tunnel)
+# CORS — allow the React frontend (local dev & Vercel production/previews)
+configured_origins = [
+    origin.strip().rstrip("/")
+    for origin in (settings.FRONTEND_URL or "").split(",")
+    if origin.strip()
+]
+allowed_origins = list(dict.fromkeys([
+    *configured_origins,
+    "http://localhost:5173",
+    "http://localhost:3000",
+    "http://localhost:8000",
+]))
+
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=[settings.FRONTEND_URL, "http://localhost:5173", "http://localhost:3000", "http://localhost:8000"],
-    allow_origin_regex=r"https://.*\.trycloudflare\.com",
+    allow_origins=allowed_origins,
+    allow_origin_regex=r"https://.*\.vercel\.app",
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
@@ -104,7 +126,16 @@ app.mount("/static", StaticFiles(directory=static_dir), name="static")
 
 @app.get("/health")
 def health():
-    return {"status": "ok"}
+    try:
+        with engine.connect() as conn:
+            conn.execute(text("SELECT 1"))
+        return {"status": "ok", "database": "connected"}
+    except Exception:
+        logger.exception("Health check failed: database is unreachable.")
+        return JSONResponse(
+            status_code=503,
+            content={"status": "unhealthy", "database": "unavailable"},
+        )
 
 
 # Serve built React frontend (SPA) from port 8000 when frontend/dist exists

@@ -5,6 +5,7 @@ import { useCart } from '../context/CartContext'
 import { useAuth } from '../context/AuthContext'
 import { orderService, paymentService } from '../services/orderService'
 import { cartService } from '../services/cartService'
+import { resolveImageUrl } from '../services/api'
 import Button from '../components/ui/Button'
 import PageHeader from '../components/ui/PageHeader'
 
@@ -155,7 +156,7 @@ export default function Checkout() {
             <div className="space-y-3">
               {cartItems.map(({ product: p, quantity }) => (
                 <div key={p.id} className="flex items-center gap-3 py-2 border-b border-slate-100 last:border-0">
-                  <img src={p.image} alt={p.name}
+                  <img src={resolveImageUrl(p.image)} alt={p.name}
                     onError={e => { e.currentTarget.src = 'https://placehold.co/48x48/EFF6FF/1D4ED8?text=P' }}
                     className="w-12 h-12 object-cover rounded-lg bg-slate-50 border border-slate-100 shrink-0"
                   />

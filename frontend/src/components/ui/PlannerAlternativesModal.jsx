@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react'
 import { X, Sparkles, TrendingDown, ArrowUpRight, Check, SlidersHorizontal, Loader2 } from 'lucide-react'
 import { plannerService } from '../../services/plannerService'
+import { resolveImageUrl } from '../../services/api'
 import Button from './Button'
 
 export default function PlannerAlternativesModal({
@@ -75,7 +76,7 @@ export default function PlannerAlternativesModal({
         <div className="px-6 py-3 bg-blue-50/40 border-b border-blue-100/60 flex items-center justify-between gap-4">
           <div className="flex items-center gap-3 min-w-0">
             <img
-              src={currentItem.image_url}
+              src={resolveImageUrl(currentItem.image_url)}
               alt={currentItem.name}
               className="w-10 h-10 object-cover rounded-lg border border-slate-200 bg-white shrink-0"
             />
@@ -131,7 +132,7 @@ export default function PlannerAlternativesModal({
                 <div key={product.slug} className="pt-3 first:pt-0 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
                   <div className="flex items-start gap-3 flex-1 min-w-0">
                     <img
-                      src={product.image_url}
+                      src={resolveImageUrl(product.image_url)}
                       alt={product.name}
                       className="w-14 h-14 object-cover rounded-xl border border-slate-200 bg-slate-50 shrink-0"
                     />

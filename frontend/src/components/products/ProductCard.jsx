@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom'
 import { ShoppingCart, GitCompare, Eye, Check, Bell } from 'lucide-react'
 import { useCart } from '../../context/CartContext'
 import { useCompare } from '../../context/CompareContext'
+import { resolveImageUrl } from '../../services/api'
 import Badge from '../ui/Badge'
 import PriceDisplay from '../ui/PriceDisplay'
 import RatingStars from '../ui/RatingStars'
@@ -43,7 +44,7 @@ export default function ProductCard({ product }) {
       {/* Image */}
       <div className="relative bg-slate-50 h-48 w-full shrink-0 flex items-center justify-center">
         <img
-          src={product.image}
+          src={resolveImageUrl(product.image)}
           alt={product.name}
           onError={imgFallback}
           className="w-full h-full object-contain p-2"

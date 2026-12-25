@@ -1,4 +1,4 @@
-import api from './api'
+import api, { resolveImageUrl } from './api'
 
 export function normalizeProduct(p) {
   if (!p) return null
@@ -6,7 +6,7 @@ export function normalizeProduct(p) {
     ...p,
     id: p.slug || String(p.id),
     numericId: p.id,
-    image: p.image_url || p.image,
+    image: resolveImageUrl(p.image_url || p.image),
     originalPrice: p.original_price !== undefined ? p.original_price : p.originalPrice,
     reviews: p.reviews_count !== undefined ? p.reviews_count : p.reviews,
     category: p.category?.slug || p.category,

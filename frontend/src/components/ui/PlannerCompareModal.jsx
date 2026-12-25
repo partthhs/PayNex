@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react'
 import { X, Sparkles, Check, Award, Zap, Loader2 } from 'lucide-react'
 import { plannerService } from '../../services/plannerService'
+import { resolveImageUrl } from '../../services/api'
 import Button from './Button'
 
 export default function PlannerCompareModal({
@@ -99,7 +100,7 @@ export default function PlannerCompareModal({
                         <th key={p.slug} className="py-3 px-3 text-left min-w-[220px]">
                           <div className="space-y-2">
                             <img
-                              src={p.image_url}
+                              src={resolveImageUrl(p.image_url)}
                               alt={p.name}
                               className="w-24 h-24 object-cover rounded-xl border border-slate-200 mx-auto bg-slate-50"
                             />

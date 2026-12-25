@@ -2,6 +2,7 @@ import { useState, useEffect, useRef } from 'react'
 import { Link, useSearchParams, useNavigate } from 'react-router-dom'
 import { Package, CheckCircle } from 'lucide-react'
 import { orderService, paymentService } from '../services/orderService'
+import { resolveImageUrl } from '../services/api'
 import { useAuth } from '../context/AuthContext'
 import { useCart } from '../context/CartContext'
 import Badge from '../components/ui/Badge'
@@ -127,7 +128,7 @@ export default function Orders() {
                   {order.items.map((item) => (
                     <div key={item.id} className="flex items-center gap-3 py-1">
                       <img
-                        src={item.product_image || 'https://placehold.co/48x48/EFF6FF/1D4ED8?text=P'}
+                        src={resolveImageUrl(item.product_image) || 'https://placehold.co/48x48/EFF6FF/1D4ED8?text=P'}
                         alt={item.product_name}
                         onError={(e) => { e.currentTarget.src = 'https://placehold.co/48x48/EFF6FF/1D4ED8?text=P' }}
                         className="w-12 h-12 object-cover rounded-lg bg-slate-50 border border-slate-100 shrink-0"

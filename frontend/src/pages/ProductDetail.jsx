@@ -3,6 +3,7 @@ import { useParams, useNavigate } from 'react-router-dom'
 import { ShoppingCart, GitCompare, ArrowLeft, Check, Minus, Plus, Bell } from 'lucide-react'
 import { getProductById, getSimilarProducts } from '../data/products'
 import { productService } from '../services/productService'
+import { resolveImageUrl } from '../services/api'
 import { useCart } from '../context/CartContext'
 import { useCompare } from '../context/CompareContext'
 import PriceDisplay from '../components/ui/PriceDisplay'
@@ -94,7 +95,7 @@ export default function ProductDetail() {
           <div className="lg:w-2/5 shrink-0">
             <div className="relative rounded-lg overflow-hidden bg-slate-50 aspect-square border border-slate-200 flex items-center justify-center p-4">
               <img
-                src={product.image}
+                src={resolveImageUrl(product.image)}
                 alt={product.name}
                 onError={imgFallback}
                 className="w-full h-full object-contain"
