@@ -60,3 +60,9 @@ desktop.ini
 # --- Testing ---
 coverage/
 .nyc_output/
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+**/.env
+**/.env.*

@@ -1,5 +1,6 @@
 """PayPal payment router"""
-from fastapi import APIRouter, Depends, HTTPException
+from fastapi import APIRouter, Depends, HTTPException, Request
+from urllib.parse import urlparse
 from sqlalchemy.orm import Session
 
 from app.database import get_db
@@ -18,6 +19,7 @@ FRONTEND_URL = settings.FRONTEND_URL
 @router.post("/create", response_model=CreatePaypalOrderResponse)
 async def create_payment(
     payload: CreatePaypalOrderRequest,
+    request: Request,
     db: Session = Depends(get_db),
     current_user: User = Depends(get_current_user),
 ):
@@ -47,12 +49,23 @@ async def create_payment(
             detail="PayPal is not configured. Add PAYPAL_CLIENT_ID and PAYPAL_CLIENT_SECRET to backend .env"
         )
 
+    # Derive frontend URL from request Origin/Referer so PayPal redirects work on public tunnel too
+    frontend_base = FRONTEND_URL
+    origin = request.headers.get("origin")
+    referer = request.headers.get("referer")
+    if origin and origin.startswith(("http://", "https://")):
+        frontend_base = origin.rstrip("/")
+    elif referer and referer.startswith(("http://", "https://")):
+        parsed = urlparse(referer)
+        if parsed.scheme and parsed.netloc:
+            frontend_base = f"{parsed.scheme}://{parsed.netloc}"
+
     try:
         result = await create_paypal_order(
             amount_inr=order.total,
             order_ref=str(order.id),
-            return_url=f"{FRONTEND_URL}/orders?paypal_success=1&order_id={order.id}",
-            cancel_url=f"{FRONTEND_URL}/checkout?paypal_cancelled=1",
+            return_url=f"{frontend_base}/orders?paypal_success=1&order_id={order.id}",
+            cancel_url=f"{frontend_base}/checkout?paypal_cancelled=1",
         )
     except Exception as e:
         raise HTTPException(status_code=502, detail=f"PayPal API error: {str(e)}")

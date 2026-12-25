@@ -9,8 +9,9 @@ except Exception:
 import logging
 import asyncio
 from contextlib import asynccontextmanager
-from fastapi import FastAPI
+from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
 import os
 
@@ -69,10 +70,11 @@ app = FastAPI(
     lifespan=lifespan,
 )
 
-# CORS — allow the React frontend
+# CORS — allow the React frontend (local & public tunnel)
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=[settings.FRONTEND_URL, "http://localhost:5173", "http://localhost:3000"],
+    allow_origins=[settings.FRONTEND_URL, "http://localhost:5173", "http://localhost:3000", "http://localhost:8000"],
+    allow_origin_regex=r"https://.*\.trycloudflare\.com",
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
@@ -100,16 +102,38 @@ if not os.path.exists(static_dir):
 app.mount("/static", StaticFiles(directory=static_dir), name="static")
 
 
-@app.get("/")
-def health_check():
-    return {
-        "status": "healthy",
-        "app": settings.APP_NAME,
-        "version": "1.0.0",
-        "docs": "/docs",
-    }
-
-
 @app.get("/health")
 def health():
     return {"status": "ok"}
+
+
+# Serve built React frontend (SPA) from port 8000 when frontend/dist exists
+frontend_dist_dir = os.path.abspath(
+    os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))), "frontend", "dist")
+)
+if os.path.isdir(frontend_dist_dir):
+    assets_dir = os.path.join(frontend_dist_dir, "assets")
+    if os.path.isdir(assets_dir):
+        app.mount("/assets", StaticFiles(directory=assets_dir), name="frontend_assets")
+
+    @app.get("/", include_in_schema=False)
+    def serve_frontend_root():
+        return FileResponse(os.path.join(frontend_dist_dir, "index.html"))
+
+    @app.get("/{full_path:path}", include_in_schema=False)
+    def serve_frontend_spa(full_path: str):
+        if full_path.startswith(("api/", "static/", "docs", "redoc", "openapi.json", "health")):
+            raise HTTPException(status_code=404, detail="Not Found")
+        requested = os.path.realpath(os.path.join(frontend_dist_dir, full_path))
+        if requested.startswith(os.path.realpath(frontend_dist_dir) + os.sep) and os.path.isfile(requested):
+            return FileResponse(requested)
+        return FileResponse(os.path.join(frontend_dist_dir, "index.html"))
+else:
+    @app.get("/")
+    def health_check():
+        return {
+            "status": "healthy",
+            "app": settings.APP_NAME,
+            "version": "1.0.0",
+            "docs": "/docs",
+        }
