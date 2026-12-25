@@ -1,6 +1,10 @@
 # PayNex 
 ### AI-Powered Smart Shopping Platform
 
+## 🌐 Live Demo
+
+[Visit PayNex](https://pay-nex-ten.vercel.app)
+
 PayNex is an AI-powered e-commerce platform designed to make online shopping smarter, easier, and more personalized. It combines traditional e-commerce functionality with AI-powered shopping assistance, intelligent product comparisons, shopping planning, and integrated payments.
 
 The goal is to help users not just purchase products, but make better purchasing decisions.
